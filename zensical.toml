@@ -17,9 +17,17 @@ nav = [
   "contact_us.md"
 ]
 
+# Look and feel ported from the SciLifeLab Training Webpage Template,
+# https://github.com/SciLifeLab-Training/scilifelab-training-template
 extra_css = [
-  "stylesheets/extra.css",
+  "stylesheets/scilifelab-training.css",
 ]
+
+copyright = """
+By NBIS and SciLifeLab. Look and feel from the
+<a href="https://github.com/SciLifeLab-Training/scilifelab-training-template">SciLifeLab Training Webpage Template</a>
+(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+"""
 
 [project.theme]
 
@@ -30,8 +38,11 @@ extra_css = [
 # palette.primary = "light green"
 # palette.accent = "green"
 
-favicon = "assets/sll_green.png"
-logo = "assets/sll_green.png"
+favicon = "assets/scilifelab-training/favicon.png"
+logo = "assets/scilifelab-training/favicon.png"
+
+# Main typeface of the SciLifeLab Training Webpage Template
+font.text = "Lato"
 
 # https://zensical.org/docs/setup/language/
 language = "en"
@@ -138,3 +149,7 @@ features = [
     # https://zensical.org/docs/setup/navigation/#navigation-integration
     "toc.integrate",
 ]
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/NBISweden/workshop-biomarker"

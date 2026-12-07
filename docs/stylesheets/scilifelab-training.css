@@ -1,0 +1,892 @@
+/* ==========================================================================
+   SciLifeLab Training style for Zensical
+
+   Ported from the SciLifeLab Training Webpage Template (styles.css, v1.0.0-alpha):
+   https://github.com/SciLifeLab-Training/scilifelab-training-template
+   Licensed under CC BY 4.0 by SciLifeLab Training Hub.
+
+   The template is a Quarto landing page. Its colours, typography and
+   components (hero, information cards, keyword tags, instance pills,
+   banner, footer) are reused here and mapped onto Zensical's
+   Material-style classes (.md-header, .md-typeset, .md-footer, ...).
+   ========================================================================== */
+
+/* ==========================================================================
+   Design settings (copied from the template)
+   ========================================================================== */
+
+:root {
+  /* Template variables, same names and values as in the template */
+  --lp-page-bg: #ffffff;
+  --lp-hero-bg: #045c64;
+  --lp-hero-bg-mid: #0d6d75;
+  --lp-card-bg: #f4f4f4;
+  --lp-band-bg: #c0d6d8;
+  --lp-footer-bg: #b8b8b8;
+  --lp-accent: #a9c845;
+  --lp-cta-bg: #82aeb2;
+  --lp-pill-bg: #491f53;
+  --lp-text-strong: #101010;
+  --lp-text-body: #3a3a3a;
+  --lp-text-muted: #3a3a3a;
+  --lp-white: #ffffff;
+  --lp-keyword-bg: #a9c8451a;
+
+  /* Main typeface of the template */
+  --md-text-font: "Lato";
+
+  /* Map the template colours onto Zensical's theme variables */
+  --md-primary-fg-color: var(--lp-hero-bg);
+  --md-primary-fg-color--light: var(--lp-hero-bg-mid);
+  --md-primary-fg-color--dark: #034a51;
+  --md-primary-bg-color: var(--lp-white);
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+  --md-accent-fg-color: var(--lp-hero-bg-mid);
+  --md-accent-fg-color--transparent: rgba(4, 92, 100, 0.1);
+  --md-default-bg-color: var(--lp-page-bg);
+  --md-default-fg-color: var(--lp-text-body);
+  --md-typeset-color: var(--lp-text-body);
+  --md-typeset-a-color: var(--lp-hero-bg);
+  --md-footer-bg-color: var(--lp-footer-bg);
+  --md-footer-bg-color--dark: #a6a6a6;
+  --md-footer-fg-color: var(--lp-white);
+  --md-footer-fg-color--light: rgba(255, 255, 255, 0.9);
+  --md-footer-fg-color--lighter: rgba(255, 255, 255, 0.75);
+}
+
+body {
+  background: var(--lp-page-bg);
+  color: var(--lp-text-body);
+  font-family: "Lato", "Helvetica Neue", sans-serif;
+}
+
+/* ==========================================================================
+   Header: uses the hero gradient of the template
+   ========================================================================== */
+
+.md-header {
+  background:
+    linear-gradient(
+      135deg,
+      var(--lp-hero-bg) 0%,
+      var(--lp-hero-bg-mid) 55%,
+      var(--lp-hero-bg) 100%
+    );
+  color: var(--lp-white);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.md-header__topic:first-child {
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.md-tabs {
+  background: var(--lp-hero-bg);
+}
+
+/* ==========================================================================
+   Content typography
+   ========================================================================== */
+
+.md-typeset {
+  color: var(--lp-text-body);
+}
+
+/* The template uses thin, large titles */
+.md-typeset h1 {
+  color: var(--lp-text-strong);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--lp-text-strong);
+  font-weight: 600;
+}
+
+.md-typeset a {
+  color: var(--lp-hero-bg);
+}
+
+.md-typeset a:hover,
+.md-typeset a:focus {
+  color: var(--lp-hero-bg-mid);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Tables look like the template's information cards */
+.md-typeset table:not([class]) {
+  background: var(--lp-card-bg);
+  border: 0.2px solid #e6e6e6;
+  border-radius: 0.4rem;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--lp-band-bg);
+  color: var(--lp-text-strong);
+  font-weight: 600;
+}
+
+/* Admonitions look like the template's information cards,
+ * with the accent colour as a marker */
+.md-typeset .admonition,
+.md-typeset details {
+  background: var(--lp-card-bg);
+  border-radius: 0.4rem;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Buttons look like the template's hero action buttons */
+.md-typeset .md-button {
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.6em 1.4em;
+  background: var(--lp-cta-bg);
+  color: var(--lp-white);
+  font-weight: 500;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.md-typeset .md-button--primary {
+  background: var(--lp-hero-bg);
+  color: var(--lp-white);
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  background: var(--lp-cta-bg);
+  color: var(--lp-white);
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  background: var(--lp-hero-bg);
+}
+
+/* Inline marks in the accent colour */
+.md-typeset mark {
+  background: var(--lp-keyword-bg);
+  color: #30481a;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--lp-hero-bg);
+  font-weight: 600;
+}
+
+.md-nav__link:hover,
+.md-nav__link:focus {
+  color: var(--lp-hero-bg-mid);
+}
+
+/* ==========================================================================
+   Footer: same colours and shape as the template footer
+   ========================================================================== */
+
+.md-footer {
+  background: var(--lp-footer-bg);
+  border-radius: 0.3rem 0.3rem 0 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.md-footer-meta {
+  background: var(--md-footer-bg-color--dark);
+}
+
+.md-footer-meta__inner {
+  font-size: 0.7rem;
+  line-height: 1.8;
+}
+
+.md-footer-meta a,
+.md-footer-copyright a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.md-footer-meta a:hover,
+.md-footer-copyright a:hover {
+  color: var(--lp-hero-bg);
+}
+
+/* ==========================================================================
+   Landing page components
+   Same class names as in the template, so the template's markup can be
+   reused in Markdown pages (with the 'markdown' attribute on the divs).
+   ========================================================================== */
+
+/* --- Hero --- */
+
+.md-typeset .hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 1.1rem;
+  clear: both; /* start below the 'edit this page' button */
+  margin: 0 0 0.85rem;
+  padding: 4rem clamp(1.35rem, 3.4vw, 2.6rem) 1.75rem;
+  background:
+    linear-gradient(
+      135deg,
+      var(--lp-hero-bg) 0%,
+      var(--lp-hero-bg-mid) 55%,
+      var(--lp-hero-bg) 100%
+    );
+  color: var(--lp-white);
+  border-radius: 0.3rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Subtle translucent highlight over the hero background */
+.md-typeset .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      120deg,
+      transparent 50%,
+      rgba(255, 255, 255, 0.09) 70%,
+      transparent 85%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.md-typeset .hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.md-typeset .hero p,
+.md-typeset .hero h1 {
+  margin: 0;
+}
+
+/* Organisation logos in the upper-right corner */
+.md-typeset .hero__brand {
+  position: absolute;
+  top: 2rem;
+  right: clamp(1.35rem, 3.4vw, 2.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  max-width: min(32rem, 52vw);
+}
+
+/* Markdown wraps the logos in a paragraph: lay that out as a row too */
+.md-typeset .hero__brand p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: inherit;
+  gap: inherit;
+}
+
+.md-typeset .hero__partner-logo {
+  display: block;
+  height: var(--logo-height, 3.5rem);
+  width: auto;
+  max-width: 100%;
+}
+
+.md-typeset .hero__copy {
+  display: grid;
+  gap: 0.95rem;
+  max-width: 50rem;
+  padding-top: 2.3rem;
+}
+
+.md-typeset .hero__title h1 {
+  color: var(--lp-white);
+  font-size: clamp(2.1rem, 1rem + 3.2vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset .hero__subtitle p {
+  max-width: 35rem;
+  font-size: clamp(1.05rem, 0.8rem + 0.85vw, 1.45rem);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--lp-white);
+}
+
+/* --- Hero action buttons --- */
+
+.md-typeset .hero__actions ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.md-typeset .hero__actions li {
+  margin: 0;
+}
+
+.md-typeset .hero-cta,
+.md-typeset .instance-pill {
+  text-decoration: none;
+}
+
+.md-typeset .hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.2rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 0.5rem;
+  background: var(--lp-cta-bg);
+  color: var(--lp-white);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.md-typeset .hero-cta:hover,
+.md-typeset .hero-cta:focus,
+.md-typeset .instance-pill:hover,
+.md-typeset .instance-pill:focus {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  text-decoration: none;
+}
+
+.md-typeset .hero-cta:hover,
+.md-typeset .hero-cta:focus {
+  color: var(--lp-white);
+}
+
+.md-typeset .hero-cta--primary,
+.md-typeset .hero-cta--primary:hover,
+.md-typeset .hero-cta--primary:focus {
+  background: var(--lp-white);
+  color: var(--lp-hero-bg);
+}
+
+.md-typeset .hero-cta--primary::after {
+  content: "→";
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+/* --- Information card grids --- */
+
+.md-typeset .cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.6rem;
+}
+
+/*
+ * Layout of the four upper information cards (as in the template):
+ *
+ * +----------------------+----------------------+
+ * | Course content       | Learning outcomes    |
+ * |                      +----------------------+
+ * |                      | Topics covered       |
+ * +----------------------+                      |
+ * | Keywords             |                      |
+ * +----------------------+----------------------+
+ */
+.md-typeset .cards-grid--top {
+  align-items: stretch;
+  grid-template-areas:
+    "course-content learning-outcomes"
+    "course-content topics-covered"
+    "keywords topics-covered";
+}
+
+.md-typeset .cards-grid--bottom {
+  align-items: stretch;
+}
+
+/* --- Information cards --- */
+
+.md-typeset .info-card {
+  background: var(--lp-card-bg);
+  border-radius: 0.4rem;
+  border: 0.2px solid #e6e6e6;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+  padding: 1.5rem;
+  min-width: 0;
+}
+
+.md-typeset .info-card--course-content {
+  grid-area: course-content;
+}
+
+.md-typeset .info-card--learning-outcomes {
+  grid-area: learning-outcomes;
+}
+
+.md-typeset .info-card--topics-covered {
+  grid-area: topics-covered;
+}
+
+.md-typeset .info-card--keywords {
+  grid-area: keywords;
+}
+
+.md-typeset .cards-grid--bottom .info-card {
+  min-height: 11.75rem;
+}
+
+.md-typeset .info-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.82rem;
+  margin-bottom: 1rem;
+}
+
+.md-typeset .info-card__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 0.5rem;
+  background: var(--lp-accent);
+}
+
+.md-typeset .info-card__icon-img {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.md-typeset .info-card__heading {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(1.5rem, 1.75vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.04;
+  color: var(--lp-text-strong);
+}
+
+/* --- Information card text and lists --- */
+
+.md-typeset .card-copy p,
+.md-typeset .card-copy li,
+.md-typeset .people-list li {
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--lp-text-body);
+}
+
+.md-typeset .card-copy p {
+  margin: 0;
+}
+
+.md-typeset .card-copy p + p,
+.md-typeset .card-copy p + ul,
+.md-typeset .card-copy p + ol,
+.md-typeset .card-copy ul + p,
+.md-typeset .card-copy ol + p {
+  margin-top: 0.72rem;
+}
+
+.md-typeset .card-copy ol,
+.md-typeset .card-copy ul,
+.md-typeset .people-list ul {
+  margin: 0;
+  padding: 0;
+}
+
+.md-typeset .card-copy ol {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.25rem;
+}
+
+.md-typeset .card-copy ol li {
+  margin: 0;
+}
+
+/* Unordered lists use a dash as marker */
+.md-typeset .card-copy ul {
+  list-style: none;
+  display: grid;
+  gap: 0.18rem;
+}
+
+.md-typeset .card-copy ul li {
+  position: relative;
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.md-typeset .card-copy ul li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+}
+
+/* --- Keyword tags --- */
+
+.md-typeset .info-card--keywords .card-copy ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.md-typeset .info-card--keywords .card-copy ul li {
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  background: var(--lp-keyword-bg);
+  color: #30481a;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.md-typeset .info-card--keywords .card-copy ul li::before {
+  content: none;
+}
+
+/* --- People lists --- */
+
+.md-typeset .people-list ul {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.md-typeset .people-list li {
+  margin: 0;
+}
+
+.md-typeset .people-list a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.md-typeset .people-list a:hover,
+.md-typeset .people-list a:focus-visible {
+  color: var(--lp-hero-bg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* --- Banner with image and pill links --- */
+
+.md-typeset .instances-band {
+  display: grid;
+  grid-template-columns: clamp(12rem, 22vw, 26rem) minmax(0, 1fr);
+  margin: 0.85rem 0;
+  background: var(--lp-band-bg);
+  border-radius: 0.22rem;
+  border: 1px solid #cfe0e2;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.md-typeset .instances-band__media {
+  position: relative;
+  min-width: 0;
+  min-height: 10rem;
+  overflow: hidden;
+}
+
+.md-typeset .instances-band__media p {
+  margin: 0;
+}
+
+.md-typeset .instances-band__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.md-typeset .instances-band__content {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.68rem;
+  padding: 1rem 1.35rem 1.05rem;
+}
+
+.md-typeset .section-title,
+.md-typeset .section-title p {
+  margin: 0;
+}
+
+.md-typeset .section-title p {
+  font-size: clamp(1.32rem, 1.55vw, 1.62rem);
+  font-weight: 600;
+  line-height: 1.02;
+  color: var(--lp-text-strong);
+}
+
+/* --- Pill links --- */
+
+.md-typeset .instance-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.md-typeset .instance-grid--band ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.75rem, 10.75rem));
+  gap: 0.65rem;
+}
+
+.md-typeset .instance-grid--band li {
+  display: flex;
+  margin: 0;
+}
+
+.md-typeset .instance-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.55rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(4, 92, 100, 0.09);
+  border-radius: 0.56rem;
+  background: var(--lp-white);
+  color: var(--lp-text-strong);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.md-typeset .instance-pill:hover,
+.md-typeset .instance-pill:focus {
+  color: var(--lp-text-strong);
+}
+
+.md-typeset .instance-pill--current,
+.md-typeset .instance-pill--current:hover,
+.md-typeset .instance-pill--current:focus {
+  border-color: transparent;
+  background: var(--lp-pill-bg);
+  color: var(--lp-white);
+  box-shadow: 0 3px 6px rgba(73, 31, 83, 0.24);
+}
+
+/* ==========================================================================
+   Responsive layout (same breakpoints as the template)
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .md-typeset .hero {
+    gap: 0.95rem;
+    padding: 2.45rem 1.45rem 2.15rem;
+  }
+
+  .md-typeset .hero__brand {
+    gap: 0.82rem;
+    max-width: min(27rem, 58vw);
+  }
+
+  .md-typeset .hero__partner-logo {
+    height: calc(var(--logo-height, 3.5rem) * 0.7);
+  }
+
+  .md-typeset .info-card__heading {
+    font-size: clamp(1.4rem, 1.9vw, 1.95rem);
+  }
+
+  .md-typeset .instances-band {
+    grid-template-columns: clamp(8.5rem, 18vw, 12rem) minmax(0, 1fr);
+  }
+
+  .md-typeset .instances-band__media {
+    min-height: 8.5rem;
+  }
+
+  .md-typeset .instances-band__content {
+    padding: 0.9rem 1rem 0.95rem;
+  }
+
+  .md-typeset .instance-grid--band ul {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 10rem));
+  }
+}
+
+@media (max-width: 850px) {
+  .md-typeset .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .md-typeset .cards-grid--top {
+    grid-template-areas:
+      "course-content"
+      "learning-outcomes"
+      "topics-covered"
+      "keywords";
+  }
+}
+
+@media (max-width: 750px) {
+  .md-typeset .hero,
+  .md-typeset .instances-band,
+  .md-footer {
+    border-radius: 0;
+  }
+
+  /* Logos above the title instead of in the upper-right corner */
+  .md-typeset .hero {
+    gap: 1.1rem;
+    padding: 2rem 1rem 1.7rem;
+  }
+
+  .md-typeset .hero__brand {
+    position: static;
+    justify-content: flex-start;
+    max-width: none;
+  }
+
+  .md-typeset .hero__partner-logo {
+    max-height: 2.35rem;
+  }
+
+  .md-typeset .hero__copy {
+    padding-top: 0;
+  }
+
+  .md-typeset .hero__actions ul {
+    width: 100%;
+    gap: 0.9rem;
+  }
+
+  .md-typeset .hero-cta {
+    gap: 0.55rem;
+    min-height: 2.7rem;
+    padding: 0.55rem 1.15rem;
+    font-size: 0.92rem;
+  }
+
+  /* Banner: image as a shallow strip across the top */
+  .md-typeset .instances-band {
+    grid-template-columns: 1fr;
+  }
+
+  .md-typeset .instances-band__media {
+    min-height: 6.15rem;
+  }
+
+  .md-typeset .instances-band__content {
+    padding: 0.9rem 1rem 1rem;
+    gap: 0.7rem;
+  }
+
+  .md-typeset .instance-grid--band ul {
+    grid-template-columns: repeat(auto-fit, minmax(10.25rem, 1fr));
+    gap: 0.6rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .md-typeset .hero__actions li {
+    flex: 1 1 100%;
+  }
+
+  .md-typeset .hero-cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .md-typeset .info-card__header {
+    gap: 0.85rem;
+  }
+
+  .md-typeset .info-card__icon {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .md-typeset .info-card__icon-img {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+
+  .md-typeset .info-card__heading {
+    font-size: 1.6rem;
+  }
+
+  .md-typeset .instances-band__media {
+    min-height: 5rem;
+  }
+
+  .md-typeset .instance-pill {
+    min-height: 2.45rem;
+    padding: 0.42rem 0.8rem;
+    border-radius: 0.52rem;
+    font-size: 0.84rem;
+  }
+}
+
+/* ==========================================================================
+   Undo Zensical's list indentation inside the landing page components,
+   which otherwise wins on specificity ([dir=ltr] .md-typeset ul li)
+   ========================================================================== */
+
+[dir] .md-typeset .hero__actions ul,
+[dir] .md-typeset .hero__actions ul li,
+[dir] .md-typeset .card-copy ul li,
+[dir] .md-typeset .card-copy ol li,
+[dir] .md-typeset .people-list ul,
+[dir] .md-typeset .people-list ul li,
+[dir] .md-typeset .instance-grid ul,
+[dir] .md-typeset .instance-grid ul li {
+  margin-left: 0;
+}
+
+[dir] .md-typeset .card-copy ul,
+[dir] .md-typeset .card-copy ul li,
+[dir] .md-typeset .card-copy ol,
+[dir] .md-typeset .card-copy ol li {
+  margin-left: 0;
+  margin-bottom: 0;
+}
+
+[dir] .md-typeset .card-copy ol {
+  padding-left: 1.25rem;
+}
+
+/* ==========================================================================
+   Page tags look like the template's keyword tags
+   ========================================================================== */
+
+.md-typeset .md-tag {
+  border-radius: 999px;
+  background: var(--lp-keyword-bg);
+  color: #30481a;
+  font-weight: 600;
+}
+
+.md-typeset .md-tag[href]:hover,
+.md-typeset .md-tag[href]:focus {
+  background: var(--lp-accent);
+  color: var(--lp-text-strong);
+}

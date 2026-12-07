@@ -441,3 +441,97 @@ itself from the rest?
 - [ ] Ask Prasoon on this line of reasoning. What is unique about the course?
   Should we add HPC to make it stand out?
 
+## 2026-12-07
+
+I saw a presentation from the SciLifeLab Training Hub
+about these:
+
+https://github.com/SciLifeLab-Training/scilifelab-training-template
+https://github.com/SciLifeLab-Training/scilifelab-training-template-user-guide
+
+However, these use branches to indicate a release (instead of using
+release tags).
+
+I contacted one of them, to try to convinced them to do the standard thing:
+
+```text
+[...]
+
+I like your course template, the manual for it and your dedication to it and I was keen to try it out. However, the non-standard practice of using branches (instead of release tags) for versions puts me off to much: I feel for a Bioinformatics Infrastructure we should show that we know  standard/professional practices and use those practices over a beginner-friendly hack. Would we be teaching in other types of companies (e.g. a farm), then I would be more fine with this hacks, but we should be skilled at informatics. However, for now, I feel (and have felt before) that using branches to make versions signals something negative (e.g. why cannot we teach each other the standard practices?). So, even though I was enthusiastic initially, I will refrain from using this.
+
+However, would you setup the template using standard practices (i.e. using release tags for releases), I will happily be among your first users and I would look forward to enjoy the dedication you put in your scripts and manuals :innocent::innocent::innocent::innocent::innocent:
+```
+
+The reply was a no:
+
+```text
+Thanks for trying the template and for sharing your view. We are aware that the template structure isn’t the standard way of using branches in software development, including bioinformatics, and understand why it may feel odd. However, we’ve discussed it in the team (extensively), and we’ll keep the branch structure.
+
+In our view, training is a slightly different beast than software development. In software development, each new version replaces the previous one, so once 2.0 is out, nobody needs 1.0 any more. For trainings, that might not the case. Take my Open Science course: it has different teachers every year, and slightly different topics (this year it’s a special life science edition). The materials of earlier years are still perfectly useful, and we want previous participants to be able to go back to them and reuse them, on their own website, not replaced by this year’s version.
+
+So each training instance lives parallel side by side, and that’s where we think branches fit better than tags only:
+• Each instance has its own live website, online at the same time as the others. Registration for the next instance can be open while the current instance is still running, and past instances with their materials stay online.
+• Each instance keeps its own teachers, contributors and citation information, visible on its own website, and they can still be corrected if someone was forgotten.
+• We do also use release tags: each instance gets a GitHub release, which Zenodo archives with its own DOI. So there’s always a frozen, citable version of every instance as well.
+
+In short, we agree that we should show good practice, and think this is the right practice for this kind of content.
+```
+
+I thanked the person. I am unconvinced by the reasoning, e.g.:
+
+- 'In our view, training is a slightly different beast than software
+  development. [...] For trainings, [having multiple live branches]
+  might not the case.': I agree that in that use case one uses multiple
+  branches. It does not convince me, as I do not have the same use case:
+  I want exactly one version to be live. 
+- 'Registration for the next instance can be open while the current instance
+  is still running': I agree that this can be a use case
+- 'and past instances with their materials stay online': I am never
+  interested in the history of my course material
+- 'Each instance keeps its own teachers, contributors and citation information,
+  visible on its own website, and they can still be corrected if someone was
+  forgotten'. I agree if you care about this. I never care about
+  correcting the past.
+
+I decided to try out Claude AI to rewrite it instead:
+
+!!! info "Claude prompt 1"
+
+    These are two related repos:
+
+    https://github.com/richelbilderbeek/scilifelab-training-template
+    https://github.com/richelbilderbeek/scilifelab-training-template-user-guide
+
+    Please clone both of them
+
+!!! info "Claude reply 1"
+
+    I cloned both repos into /home/claude:
+
+    scilifelab-training-template
+    scilifelab-training-template-user-guide
+
+!!! info "Claude prompt 2"
+
+    The user guide and the template use branches (instead of releases) to indicate a version. This is reflected in the written text and the scripts.
+
+    Could you rewrite these so that release tags are used to mark releases?
+
+!!! info "Claude reply 2"
+
+    Right now each training instance lives on its own release-YYMM branch, which also decides its version and its URL (gh-pages/YYMM/). Once tags mark releases, where should an instance's files be edited?
+    Main = current instance
+
+!!! info "Claude question"
+
+    What tag format should mark a release?
+    v2706.1 (Recommended)
+
+Here I picked the one recommended, i.e. to follow the practices of the
+original team.
+
+
+https://github.com/SciLifeLab-Training/scilifelab-training-template
+https://github.com/SciLifeLab-Training/scilifelab-training-template-user-guide
+
+https://github.com/richelbilderbeek/scilifelab-training-template
